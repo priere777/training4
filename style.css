@@ -1,0 +1,171 @@
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif; /* 読みやすいフォントに */
+    margin: 0;
+    padding: 0;
+    background-color: #f4f7f6; /* 全体の背景を少し明るいグレーに */
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ヘッダーのスタイルを強化 */
+.header {
+    background-color: #ff5722; /* メインカラー（オレンジ系） */
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 2em;
+    letter-spacing: 1px;
+}
+
+/* 検索エリアのスタイルを強化 */
+.search-area {
+    display: flex; /* 横並びに */
+    justify-content: center; /* 中央寄せ */
+    align-items: center;
+    padding: 30px 0;
+    background-color: white;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+#searchInput {
+    padding: 12px 15px;
+    font-size: 1.1em;
+    border: 2px solid #ccc;
+    border-radius: 5px 0 0 5px; /* 左側だけ角丸 */
+    width: 300px;
+    transition: border-color 0.3s;
+}
+
+#searchInput:focus {
+    border-color: #ff5722; /* フォーカス時に色を変える */
+    outline: none;
+}
+
+#searchButton {
+    padding: 12px 20px;
+    font-size: 1.1em;
+    color: white;
+    background-color: #ff5722; /* ボタンの色 */
+    border: none;
+    border-radius: 0 5px 5px 0; /* 右側だけ角丸 */
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#searchButton:hover {
+    background-color: #e64a19; /* ホバー時に暗くする */
+}
+.recipe-card {
+    background-color: white;
+    border-radius: 12px; /* 少し角を大きく */
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1); /* 影を濃く */
+    overflow: hidden;
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    border-left: 5px solid #ff9800; /* 左側にアクセントカラー */
+}
+
+.recipe-card:hover {
+    transform: translateY(-8px); /* ホバー時の動きを大きく */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.recipe-card h3 {
+    color: #ff5722;
+    margin-top: 0;
+    font-size: 1.4em; /* 少し大きく */
+    border-bottom: 1px dashed #ff572233; /* 下線に変更 */
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+}
+/* --- レシピカードのレイアウトとデザイン --- */
+
+.results-area {
+    /* レシピカードを Gridレイアウトで横に並べる */
+    display: grid; 
+    /* 画面幅に合わせて、最小300pxの幅で自動でカードを並べる */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 20px; /* カード間のスペース（隙間） */
+    padding: 20px 0;
+}
+
+.recipe-card {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    border-left: 5px solid #ff9800; 
+}
+
+.recipe-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.recipe-card h3 {
+    color: #ff5722;
+    margin-top: 0;
+    font-size: 1.4em;
+    border-bottom: 1px dashed #ff572233;
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+}
+
+.recipe-card p {
+    margin: 5px 0;
+    font-size: 0.95em;
+    line-height: 1.5;
+}
+
+.recipe-card a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #4CAF50;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* 検索結果ゼロの時のメッセージ */
+.no-results {
+    grid-column: 1 / -1; 
+    text-align: center;
+    color: #666;
+    padding: 50px;
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+    background-color: #fcfcfc;
+}
+/* --- レシピ画像のデザイン --- */
+.recipe-image {
+    width: 100%; /* 親要素（カード）の幅いっぱいに広げる */
+    height: auto;
+    /* 上部だけ角丸にする（カード本体の角丸に合わせる） */
+    border-radius: 10px 10px 0 0; 
+    margin-bottom: 15px;
+    /* 画像を縦長にしてもはみ出さないように調整 */
+    object-fit: cover; 
+}
+
+/* カード自体のパディング（内側の余白）を調整し、画像部分を切り離す */
+.recipe-card {
+    /* 以前の padding: 20px; を以下のように修正（上下左右） */
+    padding: 0 20px 20px 20px; 
+    /* 以前設定した border-left を画像の後に適用するために、以下のように修正 */
+    border-left: 5px solid #ff9800; 
+}
